@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "./icon";
 import { Navigation } from "./navigation";
+import { PracticeNotice } from "./reference-interactions";
 import { PhotoImage } from "./photo-image";
 import type { Article } from "@/lib/articles";
 import { business, paths, type Photo } from "@/lib/site";
@@ -25,7 +26,7 @@ function Brand() {
 
 export function Header() {
   return <header className="masthead">
-    {referenceSite.notice && <div className="reference-notice">{referenceSite.notice}</div>}
+    {referenceSite.notice && <PracticeNotice notice={referenceSite.notice} />}
     <div className="container nav-shell">
       <Brand />
       <Navigation

@@ -438,3 +438,71 @@ select {
     scroll-behavior: auto !important;
   }
 }
+
+/* =====================================
+   TOP ANNOUNCEMENT MARQUEE
+===================================== */
+
+.announcement-bar {
+  width: 100%;
+  background: #080655;
+  color: #ffffff;
+  overflow: hidden;
+  padding: 12px 0;
+  position: relative;
+}
+
+.announcement-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  padding-left: 100%;
+  animation: announcement-scroll 25s linear infinite;
+}
+
+.announcement-track span {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+@keyframes announcement-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Pause animation on hover */
+
+.announcement-bar:hover .announcement-track {
+  animation-play-state: paused;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+  .announcement-track span {
+    font-size: 12px;
+  }
+
+  .announcement-bar {
+    padding: 10px 0;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement-track {
+    animation: none;
+    padding-left: 0;
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

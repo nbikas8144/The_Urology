@@ -10,10 +10,12 @@ import parse, {
 import { AppointmentForm } from "./appointment-form";
 import { ClinicMap } from "./clinic-map";
 import { Gallery } from "./patient-tools";
+import { Icon } from "./icon";
 
 import {
   ReferenceReviewCarousel,
   ReferenceSlideshow,
+  PracticeStatistic,
 } from "./reference-interactions";
 
 import { JsonLd, ServiceCard } from "./site";
@@ -27,6 +29,7 @@ import {
 
 import {
   allServices,
+  conditions,
   robotic,
   serviceHref,
 } from "@/lib/services";
@@ -53,10 +56,47 @@ export function renderReferenceContent(
   hideTitle = false
 ) {
   const contact = pathname === paths.contact;
+  const home = pathname === paths.home;
+  const hasServicesAnchor = home && html.includes('id="Services"');
 
   const rendering: HTMLReactParserOptions = {
     replace(element) {
       if (!(element instanceof Element)) return;
+      const classes = element.attribs.class?.split(/\s+/) ?? [];
+
+      if (home && classes.includes("et_pb_row_0")) {
+        return <div className="practice-intro">
+          <div className="practice-intro-copy">
+            <p className="practice-specialty">Uro-oncology &amp; robotic surgery</p>
+            {domToReact(element.children as DOMNode[], rendering)}
+            <div className="practice-actions">
+              <Link href={paths.appointment} className="button"><Icon name="calendar" size={18} />Book an appointment</Link>
+              <Link href={paths.directory} className="practice-directory-link">Explore treatments <Icon name="arrow" size={17} /></Link>
+            </div>
+          </div>
+          <ReferenceSlideshow slides={referenceSite.slides} />
+        </div>;
+      }
+
+      if (home && classes.includes("et_pb_section_2") && !hasServicesAnchor) {
+        element.attribs.id = "Services";
+      }
+
+      if (home && element.name === "h3" && element.parent instanceof Element) {
+        const text = element.children[0];
+        if (text instanceof Element && text.name === "span" && text.children[0]?.type === "text") {
+          const heading = text.children[0].data.trim();
+          const condition = conditions.find(item => heading.toLowerCase().startsWith(item.name.toLowerCase()));
+          if (condition && !element.children.some(node => node instanceof Element && node.name === "a")) {
+            return <h3 className={element.attribs.class}><Link className="practice-condition-link" href={serviceHref(condition)}>{domToReact(element.children as DOMNode[], rendering)} <Icon name="arrow" size={17} /></Link></h3>;
+          }
+        }
+      }
+
+      if (home && element.name === "strong" && element.children.length === 1 && element.children[0].type === "text") {
+        const label = element.children[0].data.trim();
+        if (/^\d[\d,]*\+?$/.test(label)) return <PracticeStatistic label={label} />;
+      }
 
       if (hideTitle && element.name === "h1") {
         return <></>;
@@ -166,18 +206,14 @@ export function ReferencePage({
     ? "article"
     : service
     ? "service"
+    : pathname === paths.about
+    ? "profile"
+    : pathname === paths.gallery
+    ? "photos"
     : "page";
 
   return (
     <>
-      {/* Homepage Slideshow */}
-
-      {home && !!referenceSite.slides.length && (
-        <ReferenceSlideshow
-          slides={referenceSite.slides}
-        />
-      )}
-
       {/* Main Page Content */}
 
       <div
@@ -226,13 +262,6 @@ export function ReferencePage({
             </div>
           </section>
         )}
-
-        {/* Homepage Services Anchor */}
-
-        {home &&
-          !entry.html.includes('id="Services"') && (
-            <span id="Services" />
-          )}
 
         {/* Google Reviews */}
 

@@ -6,7 +6,57 @@ import { AppointmentForm } from "./appointment-form";
 import { Icon } from "./icon";
 import type { ReferenceSlide } from "@/lib/reference-content";
 
-export function ReferenceSlideshow({ slides }: { slides: ReferenceSlide[] }) {
+const portrait: ReferenceSlide = {
+  src: "/reference-media/rahil-pradhan-e1788352014626-480a56d60ba6.webp",
+  alt: "Dr. Rahul Pradhan in his white coat",
+  dimensions: [834, 853],
+};
+
+export function PracticeNotice({ notice }: { notice: string }) {
+  const [paused, setPaused] = useState(false);
+  return <div className="reference-notice" data-paused={paused}>
+    <div className="notice-window"><div className="reference-notice-track">
+      <span>{notice}</span><span aria-hidden="true">{notice}</span>
+    </div></div>
+    <button type="button" className="notice-toggle" aria-label={paused ? "Resume announcement" : "Pause announcement"} onClick={() => setPaused(!paused)}>{paused ? "▶" : "Ⅱ"}</button>
+  </div>;
+}
+
+export function PracticeStatistic({ label }: { label: string }) {
+  const output = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    const node = output.current;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!node || motion.matches || !window.IntersectionObserver) return;
+    const value = Number(label.replace(/[, +]/g, ""));
+    const suffix = label.endsWith("+") ? "+" : "";
+    const format = new Intl.NumberFormat("en-IN");
+    let frame = 0;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      const start = performance.now();
+      function draw(now: number) {
+        const t = Math.min(1, (now - start) / 750);
+        if (node) node.textContent = t === 1 ? label : format.format(Math.round(value * (1 - (1 - t) ** 3))) + suffix;
+        if (t < 1) frame = requestAnimationFrame(draw);
+      }
+      frame = requestAnimationFrame(draw);
+    });
+    function stop() {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      if (node) node.textContent = label;
+    }
+    observer.observe(node);
+    motion.addEventListener("change", stop);
+    return () => { stop(); motion.removeEventListener("change", stop); };
+  }, [label]);
+  return <strong className="practice-stat"><span className="sr-only">{label}</span><span aria-hidden="true" ref={output}>{label}</span></strong>;
+}
+
+export function ReferenceSlideshow({ slides: highlights }: { slides: ReferenceSlide[] }) {
+  const slides = [portrait, ...highlights];
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -41,18 +91,21 @@ export function ReferenceSlideshow({ slides }: { slides: ReferenceSlide[] }) {
       }
     }}>
     <div className="reference-slides" aria-live={playing && !focused && !hovered ? "off" : "polite"}>
-      {slides.map((slide, i) => <div key={slide.src} className="reference-slide" hidden={active !== i}>
+      {slides.map((slide, i) => <div key={slide.src} className={i === 0 ? "reference-slide practice-portrait" : "reference-slide practice-banner"} hidden={active !== i}>
         <img src={slide.src} alt={slide.alt} width={slide.dimensions[0]} height={slide.dimensions[1]}
-          srcSet={slide.variants?.map(image => `${image.src} ${image.width}w`).join(", ")} sizes="100vw"
+          srcSet={slide.variants?.map(image => `${image.src} ${image.width}w`).join(", ")} sizes="(max-width: 760px) 94vw, 42vw"
           loading={i === 0 ? "eager" : "lazy"} fetchPriority={i === 0 ? "high" : "low"} />
       </div>)}
     </div>
     {slides.length > 1 && <>
       <button type="button" className="slide-control slide-prev" aria-label="Previous slide" onClick={() => choose(active - 1)}><Icon name="chevron" /></button>
       <button type="button" className="slide-control slide-next" aria-label="Next slide" onClick={() => choose(active + 1)}><Icon name="chevron" /></button>
-      <div className="slide-pagination">
+      <div className="practice-slide-footer">
+        <div className="practice-signature"><strong>Dr. Rahul Pradhan</strong><span>Consultant Urologist</span></div>
+        <div className="slide-pagination">
         {slides.map((slide, i) => <button type="button" key={slide.src} className="slide-dot" aria-label={`Show slide ${i + 1}`} aria-pressed={active === i} onClick={() => choose(i)} />)}
         <button type="button" className="slide-play" aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(value => !value)}>{playing ? "Ⅱ" : "▶"}</button>
+        </div>
       </div>
     </>}
   </section>;

@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import localFont from "next/font/local";
 import { Breadcrumbs, JsonLd } from "@/components/site";
 import { Icon } from "@/components/icon";
 import { renderReferenceContent } from "@/components/reference-page";
@@ -12,15 +11,6 @@ import { conditions, procedures, robotic, serviceHref, type Section, type Servic
 import { AnatomyExplorer, type AnatomyKind } from "./anatomy";
 import { CareMotion, TreatmentDirectory, TreatmentTabs, type DirectoryEntry } from "./interactions";
 import "./care.css";
-
-const jakarta = localFont({
-  src: "../../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2",
-  variable: "--care-heading-font", weight: "200 800", display: "swap", preload: false,
-});
-const inter = localFont({
-  src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  variable: "--care-body-font", weight: "100 900", display: "swap", preload: false,
-});
 
 const [prostate, kidney, bladder, testicular, penile, upper] = conditions;
 const [laser, laparoscopic] = procedures;
@@ -78,7 +68,7 @@ const bladderOptions: readonly Section[] = [
 ];
 
 function Frame({ children, layout }: { children: ReactNode; layout: string }) {
-  return <div className={`care-page ${jakarta.variable} ${inter.variable}`} data-care-layout={layout}>
+  return <div className="care-page" data-care-layout={layout}>
     {children}
     <CareMotion />
   </div>;

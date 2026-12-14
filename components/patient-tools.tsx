@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { Icon } from "./icon";
 import type { ReferenceImage } from "@/lib/reference-content";
 
@@ -35,7 +36,10 @@ export function Gallery({ entries }: { entries: (ReferenceImage & { caption?: st
         setIndex(i);
         dialog.current?.showModal();
       }}>
-        <div className="gallery-image"><img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" /><span className="gallery-enlarge"><Icon name="plus" /></span></div>
+        <div className="gallery-image">
+          <Image src={photo.src} alt={photo.alt} fill sizes="(max-width: 540px) 94vw, (max-width: 820px) 46vw, (max-width: 1350px) 30vw, 390px" />
+          <span className="gallery-enlarge"><Icon name="plus" /></span>
+        </div>
         {photo.caption && <span>{photo.caption}</span>}
       </button>)}
     </div>

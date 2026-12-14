@@ -29,14 +29,14 @@ export function ScrollReveal() {
         }
       },
       {
-        threshold: 0.12,
+        threshold: 0,
       }
     );
 
     const elements = document.querySelectorAll(
-      ".reference-body[data-scroll-reveal] " +
-      ".et_pb_section:not(:first-child) " +
-      ".et_pb_row > .et_pb_column"
+      ".reference-home .et_pb_row:not(:first-child) > .et_pb_column, " +
+      ".reference-profile .et_pb_section:not(:first-child) .et_pb_column, " +
+      ".reference-archive .et_pb_salvattore_content article, .reference-gallery .gallery-tile"
     );
 
     elements.forEach((element) => {

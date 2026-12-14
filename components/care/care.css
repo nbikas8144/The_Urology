@@ -1,12 +1,12 @@
 .care-page {
-  --care-navy: #0b293e;
-  --care-teal: #008b8b;
-  --care-teal-text: #006b6b;
-  --care-mint: #5eead4;
-  --care-ice: #eaf5f6;
+  --care-navy: var(--clinic-navy);
+  --care-teal: #217389;
+  --care-teal-text: #165c81;
+  --care-mint: #a1e6ea;
+  --care-ice: var(--clinic-ice);
   --care-white: #fff;
   --care-ink: #294554;
-  --care-border: #cadfe3;
+  --care-border: var(--clinic-line);
   --care-shadow: 0 18px 54px #0b293e0e;
   --care-radius: 1.4rem;
   color: var(--care-ink);
