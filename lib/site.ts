@@ -1,22 +1,22 @@
 export const business = {
   name: "The Urology and Kidney Centre",
-  clinician: "Dr. Rahul Pradhan",
+  clinician: "Dr. Kishor Kumar Behera",
   specialty: "Consultant urologist and uro-oncologist",
   city: "Bhubaneswar",
   region: "Odisha",
-  street: "Ground Floor, Rahat Hospitals, Plot 349, Saheed Nagar",
-  postcode: "751007",
-  phone: "+919740161161",
-  whatsapp: "https://api.whatsapp.com/send/?phone=919740161161&text&type=phone_number&app_absent=0",
-  phoneDisplay: "+91 97401 61161",
-  email: "rahat.frontoffice@gmail.com",
-  maps: "https://www.google.com/maps/search/?api=1&query=Urology+and+Kidney+Centre+Dr+Rahul+Pradhan+Saheed+Nagar+Bhubaneswar",
-  reviews: "https://www.google.com/maps?cid=11481392343604669059",
-  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.2053354024456!2d85.84341377597839!3d20.291766212681846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19097b5ee05203%3A0x9f56198167722a83!2sUrology%20and%20Kidney%20Centre%20-%20Dr.%20Rahul%20Pradhan!5e0!3m2!1sen!2sin!4v1769066445500!5m2!1sen!2sin",
-  hospitalProfile: "https://rahathospital.com/dr-rahul-pradhan/",
+  street: "Ground Floor, Rahat Hospitals, Plot 349, Saheed NagarKalinga Inst of Industrial Technology, Campus 5, KIMS Hospital, Street, KIIT Rd, near KIMS HOSPITAL, Chandaka Industrial Estate, Patia, Bhubaneswar",
+  postcode: "751024",
+  phone: "+919437716070",
+  whatsapp: "https://api.whatsapp.com/send/?phone=919437716070&text&type=phone_number&app_absent=0",
+  phoneDisplay: "+91 09437716070",
+  email: "nbikas961@gmail.com",
+  maps: "https://www.google.com/maps/dir//Dr+Kishore+Kumar+Behera,+Kalinga+Inst+of+Industrial+Technology,+Campus+5,+KIMS+Hospital,+Street,+KIIT+Rd,+near+KIMS+HOSPITAL,+Chandaka+Industrial+Estate,+Patia,+Bhubaneswar,+Odisha+751024/@20.2784,85.9357,3890m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3a1909003c27f9ef:0x3b1834d83453aebc!2m2!1d85.8139618!2d20.3527737?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
+  reviews: "https://share.google/CKwdbZnKf3uvFqd2s",
+  mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.2053354024456!2d85.84341377597839!3d20.291766212681846!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19097b5ee05203%3A0x9f56198167722a83!2sUrology%20and%20Kidney%20Centre%20-%20Dr.%20Kishor%20Pradhan!5e0!3m2!1sen!2sin!4v1769066445500!5m2!1sen!2sin",
+  hospitalProfile: "https://rahathospital.com/dr-kishor-kumar-behera/",
   socials: [
-    { name: "Instagram", href: "https://www.instagram.com/dr.pradhan_urocancersurgeon/" },
-    { name: "Facebook", href: "https://www.facebook.com/dr.pradhan.urocancersurgeon/" },
+    { name: "Instagram", href: "https://www.instagram.com/dr.behera_urocancersurgeon/" },
+    { name: "Facebook", href: "https://www.facebook.com/dr.behera.urocancersurgeon/" },
     { name: "LinkedIn", href: "https://in.linkedin.com/in/rahul-pradhan-3b534b91" },
   ],
 };
@@ -34,7 +34,7 @@ export const paths = {
   privacy: "/privacy/",
 };
 
-export const reference = "https://rahulpradhanurology.com";
+export const reference = "https://kishorkumarbeheraurology.com";
 
 export const videos = [
   { title: "Understanding blood in the urine", url: "https://www.instagram.com/reels/DSFlBSiElzh/", image: "consultation", topic: "Urinary health" },

@@ -20,10 +20,10 @@ const media = {
   robot: { src: "/images/robotic-suite.webp", alt: "Illustrative operating theatre with articulated surgical equipment" },
   instruments: { src: "/images/instruments.webp", alt: "Minimally invasive surgical instruments arranged on a sterile tray" },
   consultation: { src: "/images/consultation.webp", alt: "Illustrative consultation room with a kidney model on the desk" },
-  doctor: { src: "/reference-media/rahil-pradhan-e1788352014626-480a56d60ba6.webp", alt: "Dr. Rahul Pradhan" },
-  console: { src: "/reference-media/image1-e1794385930118-1215e9b24c87.webp", alt: "Dr. Rahul Pradhan seated at a surgical robot console" },
+  doctor: { src: "/reference-media/rahil-pradhan-e1788352014626-480a56d60ba6.webp", alt: "Dr. Kishor Kumar Behe" },
+  console: { src: "/reference-media/image1-e1794385930118-1215e9b24c87.webp", alt: "Dr. Kishor Kumar Behe seated at a surgical robot console" },
   pelvis: { src: "/reference-media/picture1-04f7ef7954ff.webp", alt: "Discreet educational model of the male pelvis and urinary tract" },
-  laparoscopic: { src: "/reference-media/dr-rahul-pradhan-laproscopic-400x284-ff69ae4f3f6a.webp", alt: "Dr. Rahul Pradhan during laparoscopic surgery" },
+  laparoscopic: { src: "/reference-media/dr-rahul-pradhan-laproscopic-400x284-ff69ae4f3f6a.webp", alt: "Dr. Kishor Kumar Behe during laparoscopic surgery" },
 } satisfies Record<string, ReferenceImage>;
 
 const plans = {
@@ -303,7 +303,7 @@ const designs: [Service, DetailLayout][] = [
     </>, related: [kidney, upper],
   }],
   [robotTesticular, {
-    layout: "robot-testicular", hero: "cinema", photo: media.console, caption: "Dr. Rahul Pradhan at a surgical console",
+    layout: "robot-testicular", hero: "cinema", photo: media.console, caption: "Dr. Kishor Kumar Behe at a surgical console",
     sections: <>
       <Band title="Where robotic surgery may fit"><InformationCards items={[robotTesticular.sections[0], ...robotTesticular.faq]} icons={["focus", "clipboard"]} featured/></Band>
       <Band title="Procedure and recovery questions" tone="ice"><Disclosures items={robotTesticular.sections.slice(1)}/></Band>

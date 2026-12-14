@@ -11,7 +11,7 @@ import { absolute, serviceSchema, type Crumb } from "@/lib/seo";
 
 export function ContactPage() {
   return <>
-    <PageHero title="Contact and appointments" intro="Request an appointment with Dr. Rahul Pradhan or contact the front desk at Rahat Hospitals." crumbs={[["Contact", paths.contact]]} />
+    <PageHero title="Contact and appointments" intro="Request an appointment with Dr. Kishor Kumar Behera or contact the front desk at Rahat Hospitals." crumbs={[["Contact", paths.contact]]} />
     <div className="section container contact-grid">
       <div className="contact-intro">
         <SectionTitle title="Visit the clinic" />
@@ -35,14 +35,14 @@ const qualifications: Section[] = [
   ["Areas of expertise", "Uro-oncology, minimally invasive and robotic urological surgery, endourology and management of stones and prostate conditions."],
   ["Hospital affiliations", "The practice lists Rahat Hospitals in Saheed Nagar and Bagchi Sri Shankara Cancer Centre in Bhubaneswar. Confirm appointment location with the front desk."],
   ["Professional memberships", "The practice profile lists professional affiliations in urology, uro-oncology and surgery."],
-  ["Academic work", "Dr. Pradhan co-authored a chapter on adrenal disorders in Academy of Uro-Oncology 2024."],
+  ["Academic work", "Dr. Behera co-authored a chapter on adrenal disorders in Academy of Uro-Oncology 2024."],
 ];
 
 export function AboutPage() {
   return <>
-    <PageHero title="Meet Dr. Rahul Pradhan" intro="Consultant urologist and uro-oncologist in Bhubaneswar, with fellowship training in robotic surgery." crumbs={[["About", paths.about]]} photo="consultation" action />
+    <PageHero title="Meet Dr. Kishor Kumar Behera" intro="Consultant urologist and uro-oncologist in Bhubaneswar, with fellowship training in robotic surgery." crumbs={[["About", paths.about]]} photo="consultation" action />
     <section className="section container split-section about-section">
-      <SectionTitle title="About Dr. Rahul Pradhan" intro="Dr. Pradhan consults on conditions of the urinary tract and provides surgical opinions for prostate, bladder, kidney and other urological cancers." />
+      <SectionTitle title="About Dr. Kishor Kumar Behera" intro="Dr. Behera consults on conditions of the urinary tract and provides surgical opinions for prostate, bladder, kidney and other urological cancers." />
       <Disclosures items={qualifications} />
     </section>
     <section className="section treatment-section"><div className="container">
@@ -54,7 +54,7 @@ export function AboutPage() {
     </div></section>
     <div className="section container">
       <div className="contact-grid">
-        <div><SectionTitle title="Request a consultation" /><p><a className="text-link" href={business.hospitalProfile}>Read Dr. Pradhan’s Rahat Hospitals profile</a></p><p><a className="text-link" href={business.reviews}>Read Google reviews</a></p></div>
+        <div><SectionTitle title="Request a consultation" /><p><a className="text-link" href={business.hospitalProfile}>Read Dr. Behera’s Rahat Hospitals profile</a></p><p><a className="text-link" href={business.reviews}>Read Google reviews</a></p></div>
         <AppointmentForm online={emailDeliveryEnabled()} id="about-appointment" permalink={paths.about} />
       </div>
     </div>
@@ -75,7 +75,7 @@ export function GalleryPage() {
     <PageHero title="Gallery" intro="Illustrative views of consultation, diagnostic imaging and minimally invasive urology." crumbs={[["Gallery", paths.gallery]]} />
     <div className="section container">
       <Gallery entries={(Object.keys(photos) as Photo[]).map(photo => ({ src: `/images/${photo}.webp`, alt: photos[photo].alt, caption: photos[photo].name }))} />
-      <p className="gallery-note">For photographs of Dr. Pradhan and his clinical work, visit the <a className="text-link" href={reference + paths.gallery}>original practice photo gallery</a>.</p>
+      <p className="gallery-note">For photographs of Dr. Behera and his clinical work, visit the <a className="text-link" href={reference + paths.gallery}>original practice photo gallery</a>.</p>
     </div>
   </>;
 }

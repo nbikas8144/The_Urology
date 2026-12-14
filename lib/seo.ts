@@ -29,19 +29,19 @@ export const seo = {
 const page = (label: string, title: string, description: string): PageSEO => ({ label, title, description });
 
 const standard: Record<string, PageSEO> = {
-  [paths.home]: page("Home", "Urologist in Bhubaneswar | Dr. Rahul Pradhan", "Consult Dr. Rahul Pradhan for urology, uro-oncology, robotic surgery and kidney stone care at Rahat Hospitals in Saheed Nagar, Bhubaneswar."),
-  [paths.directory]: page("Conditions & Treatments", "Urology Conditions & Treatments in Bhubaneswar | Dr. Rahul Pradhan", "Find urology conditions and procedures, including urinary tract cancers, laser stone surgery and laparoscopic urology. Browse by topic or search the treatment directory."),
-  [paths.about]: page("About", "About Dr. Rahul Pradhan | Uro-Oncologist in Bhubaneswar", "Learn about Dr. Rahul Pradhan’s training in urology, uro-oncology and robotic surgery, his hospital affiliations and what to expect during a visit."),
-  [paths.gallery]: page("Gallery", "Urology Gallery | Dr. Rahul Pradhan", "Browse the practice photo gallery for Dr. Rahul Pradhan and the Urology and Kidney Centre in Bhubaneswar."),
-  [paths.blog]: page("Patient resources", "Urology Patient Resources | Dr. Rahul Pradhan", "Browse patient guides on prostate health, kidney stones, bladder symptoms, urological cancers and what to ask before treatment."),
-  [paths.robot]: page("Robotic surgery", "Robotic Urologic Surgery in Bhubaneswar | Dr. Rahul Pradhan", "Explore robot-assisted urological procedures for prostate, kidney, bladder and selected testicular cancers with Dr. Rahul Pradhan in Bhubaneswar."),
-  [paths.contact]: page("Contact", "Appointments & Contact | Dr. Rahul Pradhan, Bhubaneswar", "Request a urology appointment with Dr. Rahul Pradhan, call the front desk or get directions to Rahat Hospitals in Saheed Nagar, Bhubaneswar."),
+  [paths.home]: page("Home", "Urologist in Bhubaneswar | Dr. Kishor Kumar Behera", "Consult Dr. Kishor Kumar Behera for urology, uro-oncology, robotic surgery and kidney stone care at Rahat Hospitals in Saheed Nagar, Bhubaneswar."),
+  [paths.directory]: page("Conditions & Treatments", "Urology Conditions & Treatments in Bhubaneswar | Dr. Kishor Kumar Behera", "Find urology conditions and procedures, including urinary tract cancers, laser stone surgery and laparoscopic urology. Browse by topic or search the treatment directory."),
+  [paths.about]: page("About", "About Dr. Kishor Kumar Behera | Uro-Oncologist in Bhubaneswar", "Learn about Dr. Kishor Kumar Behera’s training in urology, uro-oncology and robotic surgery, his hospital affiliations and what to expect during a visit."),
+  [paths.gallery]: page("Gallery", "Urology Gallery | Dr. Kishor Kumar Behera", "Browse the practice photo gallery for Dr. Kishor Kumar Behera and the Urology and Kidney Centre in Bhubaneswar."),
+  [paths.blog]: page("Patient resources", "Urology Patient Resources | Dr. Kishor Kumar Behera", "Browse patient guides on prostate health, kidney stones, bladder symptoms, urological cancers and what to ask before treatment."),
+  [paths.robot]: page("Robotic surgery", "Robotic Urologic Surgery in Bhubaneswar | Dr. Kishor Kumar Behera", "Explore robot-assisted urological procedures for prostate, kidney, bladder and selected testicular cancers with Dr. Kishor Kumar Behera in Bhubaneswar."),
+  [paths.contact]: page("Contact", "Appointments & Contact | Dr. Kishor Kumar Behera, Bhubaneswar", "Request a urology appointment with Dr. Kishor Kumar Behera, call the front desk or get directions to Rahat Hospitals in Saheed Nagar, Bhubaneswar."),
   [paths.privacy]: page("Privacy", "Appointment Form Privacy | The Urology and Kidney Centre", "Learn how appointment contact details are handled and when the site connects to external services."),
 };
 
 const fallbackMetadata: Record<string, PageSEO> = {
   ...standard,
-  ...Object.fromEntries(allServices.map(s => [serviceHref(s), page(s.name, s.title + " | Dr. Rahul Pradhan", s.intro)])),
+  ...Object.fromEntries(allServices.map(s => [serviceHref(s), page(s.name, s.title + " | Dr. Kishor Kumar Behera", s.intro)])),
   ...Object.fromEntries(articles.map(a => [a.href, page(a.title, a.title + " | Urology Patient Resources", a.intro)])),
 };
 
@@ -54,7 +54,7 @@ export const metadataByPath: Record<string, PageSEO> = {
   ...fallbackMetadata,
   ...Object.fromEntries(Object.entries(referenceSite.pages).map(([url, item]) => {
     const fallback = fallbackMetadata[url];
-    const title = item.title.length > 20 ? item.title : fallback?.title || `${item.heading} | Dr. Rahul Pradhan`;
+    const title = item.title.length > 20 ? item.title : fallback?.title || `${item.heading} | Dr. Kishor Kumar Behera`;
     const description = item.description.length > 25 && useOfDescription.get(item.description) === 1
       ? item.description : fallback?.description || `Read about ${item.heading.toLowerCase()} in the Urology and Kidney Centre’s patient resources.`;
     return [url, { title, description, label: item.heading, ...(item.share && { socialImage: item.share }) }];

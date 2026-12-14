@@ -15,12 +15,12 @@ function Brand() {
   if (approvedLogo && referenceSite.dimensions[approvedLogo]) {
     const [width, height] = referenceSite.dimensions[approvedLogo];
     return <Link href={paths.home} className="reference-brand" aria-label="The Urology and Kidney Centre home">
-      <Image src={approvedLogo} width={width} height={height} alt="The Urology and Kidney Centre by Dr. Rahul Pradhan" unoptimized />
+      <Image src={approvedLogo} width={width} height={height} alt="The Urology and Kidney Centre by Dr. Kishor Kumar Behera" unoptimized />
     </Link>;
   }
   return <Link href={paths.home} className="brand">
     <Image src="/brand.svg" width={44} height={44} alt="" unoptimized />
-    <span><strong>Urology &amp; Kidney Centre</strong><small>Dr. Rahul Pradhan</small></span>
+    <span><strong>Urology &amp; Kidney Centre</strong><small>Dr. Kishor Kumar Behera</small></span>
   </Link>;
 }
 
@@ -50,7 +50,7 @@ export function Footer() {
     <div className="container footer-grid">
       <div>
         <Brand />
-        <p>Dr. Rahul Pradhan is a Consultant Urologist in Bhubaneswar, known for his precise, ethical, and patient-focused approach.</p>
+        <p>Dr. Kishor Kumar Behera is a Consultant Urologist in Bhubaneswar, known for his precise, ethical, and patient-focused approach.</p>
         <div className="socials">{business.socials.map(link => <a href={link.href} key={link.name}>{link.name}</a>)}</div>
       </div>
       <div>
