@@ -2,7 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { readAppointment, validateAppointment, type AppointmentState } from "@/lib/appointment";
-import { business, emailDeliveryEnabled } from "@/lib/site";
+import { emailDeliveryEnabled } from "@/lib/site";
 
 export async function requestAppointment(_previous: AppointmentState, form: FormData): Promise<AppointmentState> {
   const values = readAppointment(form);
@@ -23,13 +23,12 @@ export async function requestAppointment(_previous: AppointmentState, form: Form
   ].filter((line, i) => line || i === 1).join("\r\n");
 
   if (!emailDeliveryEnabled()) {
-    return {
-      status: "draft",
-      message: "Your email draft is ready. Open your email app to review and send it to the clinic.",
-      values,
-      mailto: `mailto:${business.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-    };
-  }
+  return {
+    status: "error",
+    message: "Online appointment booking is temporarily unavailable. Please contact the clinic.",
+    values,
+  };
+}
 
   try {
     const response = await fetch("https://api.resend.com/emails", {

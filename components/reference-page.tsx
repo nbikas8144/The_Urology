@@ -10,22 +10,17 @@ import { allServices, robotic, serviceHref } from "@/lib/services";
 import { business, emailDeliveryEnabled, paths } from "@/lib/site";
 import { referenceSite, type ReferencePage as ImportedPage } from "@/lib/reference-content";
 
-export function ReferencePage({ pathname, entry }: { pathname: string; entry: ImportedPage }) {
-  const home = pathname === paths.home;
+export function renderReferenceContent(html: string, pathname: string, hideTitle = false) {
   const contact = pathname === paths.contact;
-  const archive = pathname === paths.blog;
-  const article = pathname.startsWith("/blogs/") && !archive;
-  const service = allServices.find(item => serviceHref(item) === pathname);
-  const type = home ? "home" : contact ? "contact" : archive ? "archive" : article ? "article" : service ? "service" : "page";
   const rendering: HTMLReactParserOptions = {
     replace(element) {
-  if (!(element instanceof Element)) return;
+      if (!(element instanceof Element)) return;
+      if (hideTitle && element.name === "h1") return <></>;
 
-  if ("fetchpriority" in element.attribs) {
-    element.attribs.fetchPriority = element.attribs.fetchpriority;
-    delete element.attribs.fetchpriority;
-  }
-  
+      if ("fetchpriority" in element.attribs) {
+        element.attribs.fetchPriority = element.attribs.fetchpriority;
+        delete element.attribs.fetchpriority;
+      }
       if (element.attribs.class?.split(/\s+/).includes("ti-reviews-container-wrapper")) {
         return <ReferenceReviewCarousel>{domToReact(element.children as DOMNode[], rendering)}</ReferenceReviewCarousel>;
       }
@@ -40,11 +35,23 @@ export function ReferencePage({ pathname, entry }: { pathname: string; entry: Im
       }
     },
   };
-  const content = parse(entry.html, rendering);
+  return parse(html, rendering);
+}
+
+export function ReferencePage({ pathname, entry }: { pathname: string; entry: ImportedPage }) {
+  const home = pathname === paths.home;
+  const contact = pathname === paths.contact;
+  const archive = pathname === paths.blog;
+  const article = pathname.startsWith("/blogs/") && !archive;
+  const service = allServices.find(item => serviceHref(item) === pathname);
+  const type = home ? "home" : contact ? "contact" : archive ? "archive" : article ? "article" : service ? "service" : "page";
   return <>
     {home && !!referenceSite.slides.length && <ReferenceSlideshow slides={referenceSite.slides} />}
-    <div className={`reference-body reference-${type}`}>
-      {content}
+    <div
+  className={`reference-body reference-${type}`}
+  data-scroll-reveal="true"
+>
+      {renderReferenceContent(entry.html, pathname)}
       {entry.gallery?.length ? <section className="reference-gallery container" aria-label="Practice photos">
         <Gallery entries={entry.gallery} />
       </section> : null}

@@ -30,6 +30,7 @@ const page = (label: string, title: string, description: string): PageSEO => ({ 
 
 const standard: Record<string, PageSEO> = {
   [paths.home]: page("Home", "Urologist in Bhubaneswar | Dr. Rahul Pradhan", "Consult Dr. Rahul Pradhan for urology, uro-oncology, robotic surgery and kidney stone care at Rahat Hospitals in Saheed Nagar, Bhubaneswar."),
+  [paths.directory]: page("Conditions & Treatments", "Urology Conditions & Treatments in Bhubaneswar | Dr. Rahul Pradhan", "Find urology conditions and procedures, including urinary tract cancers, laser stone surgery and laparoscopic urology. Browse by topic or search the treatment directory."),
   [paths.about]: page("About", "About Dr. Rahul Pradhan | Uro-Oncologist in Bhubaneswar", "Learn about Dr. Rahul Pradhan’s training in urology, uro-oncology and robotic surgery, his hospital affiliations and what to expect during a visit."),
   [paths.gallery]: page("Gallery", "Urology Gallery | Dr. Rahul Pradhan", "Browse the practice photo gallery for Dr. Rahul Pradhan and the Urology and Kidney Centre in Bhubaneswar."),
   [paths.blog]: page("Patient resources", "Urology Patient Resources | Dr. Rahul Pradhan", "Browse patient guides on prostate health, kidney stones, bladder symptoms, urological cancers and what to ask before treatment."),

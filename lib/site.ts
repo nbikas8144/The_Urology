@@ -24,6 +24,7 @@ export const business = {
 export const paths = {
   home: "/",
   services: "/#Services",
+  directory: "/conditions-and-treatments/",
   robot: "/robotic-surgery/",
   about: "/about-us/",
   gallery: "/gallery/",

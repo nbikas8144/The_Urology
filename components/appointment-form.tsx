@@ -30,7 +30,8 @@ export function AppointmentForm({ online, id, permalink }: { online: boolean; id
   return <form action={action} className="appointment-form" aria-describedby={`${id}-privacy`} aria-busy={pending}>
     {state.message && <div className={`notice notice-${state.status}`} role={state.status === "invalid" || state.status === "error" ? "alert" : "status"} tabIndex={-1} ref={status}>
       <p>{state.message}</p>
-      {state.mailto && <a className="button" href={state.mailto}><Icon name="mail" size={17} />Open email draft</a>}
+      
+
     </div>}
     <div className="form-grid">
       {fields.map(field => <div className="form-field" key={field.name}>
@@ -50,7 +51,23 @@ export function AppointmentForm({ online, id, permalink }: { online: boolean; id
     </div>
     <div className="form-trap" aria-hidden="true"><label htmlFor={`${id}-office`}>Leave empty</label><input id={`${id}-office`} name="office" tabIndex={-1} autoComplete="off" /></div>
     <p className="form-note" id={`${id}-privacy`}>Use this form for scheduling only. Keep medical details for your consultation. <Link href="/privacy/">Appointment form privacy</Link></p>
-    <button className="button" type="submit" disabled={pending}><Icon name={online ? "calendar" : "mail"} size={18} />{pending ? (online ? "Sending request…" : "Preparing request…") : online ? "Send appointment request" : "Prepare email request"}</button>
+    <button
+  className="button"
+  type="submit"
+  disabled={pending || !online}
+>
+  <Icon name="calendar" size={18} />
+  {pending
+    ? "Submitting request..."
+    : "Book Appointment"}
+</button>
+
+{!online && (
+  <p role="alert">
+    Online booking is temporarily unavailable.
+    Please contact the clinic.
+  </p>
+)}
     {pending && <span className="sr-only" role="status">Processing your request</span>}
   </form>;
 }

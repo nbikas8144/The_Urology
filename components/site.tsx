@@ -31,7 +31,7 @@ export function Header() {
       <Navigation
         items={[
           { label: "Home", href: paths.home },
-          { label: "Services", items: [{ label: "All conditions and treatments", href: paths.services }, ...[...conditions, ...procedures].map(s => ({ label: s.name, href: serviceHref(s) }))] },
+          { label: "Services", items: [{ label: "All conditions and treatments", href: paths.directory }, ...[...conditions, ...procedures].map(s => ({ label: s.name, href: serviceHref(s) }))] },
           { label: "Robotic Surgery", items: [{ label: "Robotic surgery overview", href: paths.robot }, ...robotic.map(s => ({ label: s.name, href: serviceHref(s) }))] },
           { label: "About us", href: paths.about },
           { label: "Gallery", href: paths.gallery },
