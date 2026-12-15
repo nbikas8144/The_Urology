@@ -8,7 +8,7 @@ import type { ReferenceSlide } from "@/lib/reference-content";
 
 const portrait: ReferenceSlide = {
   src: "/reference-media/kishor-kumar-behera-photo.webp",
-  alt: "Dr. Kishor Kumar Behera in his white coat",
+  alt: "Dr. Kishore Kumar Behera in his white coat",
   dimensions: [834, 853],
 };
 
@@ -101,7 +101,7 @@ export function ReferenceSlideshow({ slides: highlights }: { slides: ReferenceSl
       <button type="button" className="slide-control slide-prev" aria-label="Previous slide" onClick={() => choose(active - 1)}><Icon name="chevron" /></button>
       <button type="button" className="slide-control slide-next" aria-label="Next slide" onClick={() => choose(active + 1)}><Icon name="chevron" /></button>
       <div className="practice-slide-footer">
-        <div className="practice-signature"><strong>Dr. Kishor Kumar Behera</strong><span>Consultant Urologist</span></div>
+        <div className="practice-signature"><strong>Dr. Kishore Kumar Behera</strong><span>Consultant Urologist</span></div>
         <div className="slide-pagination">
         {slides.map((slide, i) => <button type="button" key={slide.src} className="slide-dot" aria-label={`Show slide ${i + 1}`} aria-pressed={active === i} onClick={() => choose(i)} />)}
         <button type="button" className="slide-play" aria-label={playing ? "Pause slideshow" : "Play slideshow"} onClick={() => setPlaying(value => !value)}>{playing ? "Ⅱ" : "▶"}</button>

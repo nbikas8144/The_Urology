@@ -17,7 +17,7 @@ Reviewed 11 December 2026. Permission to reproduce the reference design, text an
 
 The normal prostate volume article was recovered in the second audit and is present at its original URL. The Blogs category archive redirects to the full Blogs listing. The WordPress form, slider, gallery and review controls were rebuilt as local Next.js components.
 
-[Reference homepage](https://Kishorkumarbeheraurology.com/) · [Page sitemap](https://Kishorkumarbeheraurology.com/page-sitemap.xml) · [Post sitemap](https://Kishorkumarbeheraurology.com/post-sitemap.xml) · [Normal prostate volume article](https://Kishorkumarbeheraurology.com/blogs/what-is-the-normal-prostate-volume-in-cc-by-age/)
+[Reference homepage](https://Kishorekumarbeheraurology.com/) · [Page sitemap](https://Kishorekumarbeheraurology.com/page-sitemap.xml) · [Post sitemap](https://Kishorekumarbeheraurology.com/post-sitemap.xml) · [Normal prostate volume article](https://Kishorekumarbeheraurology.com/blogs/what-is-the-normal-prostate-volume-in-cc-by-age/)
 
 ## Keyword research
 
@@ -28,10 +28,10 @@ This plan is qualitative. It uses local provider results, the reference’s inde
 | Primary local discovery | urologist in Bhubaneswar, uro-oncologist in Bhubaneswar                                                                    | Home and clinician profile           |
 | Service discovery       | kidney cancer treatment, kidney stone treatment, robotic urology surgery, laser prostate surgery                           | Corresponding guide or hub           |
 | Long-tail treatment     | robotic prostate cancer surgery in Bhubaneswar, laser stone surgery in Bhubaneswar, kidney cancer second opinion in Odisha | Specific treatment pages and contact |
-| Location and brand      | Dr. Kishor Kumar Behera urology, Urology and Kidney Centre, Kims Hospitals Saheed Nagar urologist                          | Home, About and Contact              |
+| Location and brand      | Dr. Kishore Kumar Behera urology, Urology and Kidney Centre, Kims Hospitals Saheed Nagar urologist                         | Home, About and Contact              |
 | Patient information     | early symptoms of an enlarged prostate, kidney stones without open surgery, BCG treatment for bladder cancer               | Individual guides                    |
 
-[Kims Hospitals clinician profile](https://Kimshospital.com/dr-kishor-kumar-behera/) · [Bhubaneswar urologist provider result](https://www.kimshospitals.com/bhubaneswar/doctors/dr-sarbjit-mohapatra/) · [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
+[Kims Hospitals clinician profile](https://Kimshospital.com/dr-kishore-kumar-behera/) · [Bhubaneswar urologist provider result](https://www.kimshospitals.com/bhubaneswar/doctors/dr-sarbjit-mohapatra/) · [Google SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 
 ## Search and indexing implementation
 

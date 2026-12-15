@@ -11,7 +11,7 @@ import { absolute, serviceSchema, type Crumb } from "@/lib/seo";
 
 export function ContactPage() {
   return <>
-    <PageHero title="Contact and appointments" intro="Request an appointment with Dr. Kishor Kumar Behera or contact the front desk at Rahat Hospitals." crumbs={[["Contact", paths.contact]]} />
+    <PageHero title="Contact and appointments" intro="Request an appointment with Dr. Kishoree Kumar Behera or contact the front desk at Rahat Hospitals." crumbs={[["Contact", paths.contact]]} />
     <div className="section container contact-grid">
       <div className="contact-intro">
         <SectionTitle title="Visit the clinic" />
@@ -40,9 +40,9 @@ const qualifications: Section[] = [
 
 export function AboutPage() {
   return <>
-    <PageHero title="Meet Dr. Kishor Kumar Behera" intro="Consultant urologist and uro-oncologist in Bhubaneswar, with fellowship training in robotic surgery." crumbs={[["About", paths.about]]} photo="consultation" action />
+    <PageHero title="Meet Dr. Kishore Kumar Behera" intro="Consultant urologist and uro-oncologist in Bhubaneswar, with fellowship training in robotic surgery." crumbs={[["About", paths.about]]} photo="consultation" action />
     <section className="section container split-section about-section">
-      <SectionTitle title="About Dr. Kishor Kumar Behera" intro="Dr. Behera consults on conditions of the urinary tract and provides surgical opinions for prostate, bladder, kidney and other urological cancers." />
+      <SectionTitle title="About Dr. Kishore Kumar Behera" intro="Dr. Behera consults on conditions of the urinary tract and provides surgical opinions for prostate, bladder, kidney and other urological cancers." />
       <Disclosures items={qualifications} />
     </section>
     <section className="section treatment-section"><div className="container">

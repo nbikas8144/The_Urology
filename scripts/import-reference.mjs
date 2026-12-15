@@ -392,7 +392,7 @@ function extract(pathname, $, routes, ids, deferredStyles) {
 								src,
 								alt:
 									img.attr("alt") ||
-									"Photograph from Dr. Kishor Kumar Behera’s clinic gallery",
+									"Photograph from Dr. Kishore Kumar Behera’s clinic gallery",
 							}
 						);
 					})
@@ -581,8 +581,8 @@ const slides = bannerPaths.map((file, i) => ({
 	src: asset(file, true),
 	alt:
 		i === 0
-			? "Dr. Kishor Kumar Behera, uro-oncologist and robotic surgeon with a postdoctoral fellowship"
-			: "Precision care for urology, uro-oncology, and robotic surgery with Dr. Kishor Kumar Behera",
+			? "Dr. Kishore Kumar Behera, uro-oncologist and robotic surgeon with a postdoctoral fellowship"
+			: "Precision care for urology, uro-oncology, and robotic surgery with Dr. Kishore Kumar Behera",
 }));
 const knownRoutes = new Set(documents.keys());
 const pages = Object.fromEntries(

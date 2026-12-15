@@ -1,6 +1,6 @@
 export const business = {
   name: "The Urology and Kidney Centre",
-  clinician: "Dr. Kishor Kumar Behera",
+  clinician: "Dr. Kishore Kumar Behera",
   specialty: "Consultant urologist and uro-oncologist",
   city: "Bhubaneswar",
   region: "Odisha",
