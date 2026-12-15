@@ -62,6 +62,22 @@ export function renderReferenceContent(
   const rendering: HTMLReactParserOptions = {
     replace(element) {
       if (!(element instanceof Element)) return;
+
+      if (element.name === "a") {
+  const href = element.attribs.href || "";
+
+  if (
+    href === paths.appointment ||
+    href === "#appointment" ||
+    href === "/contact-us#appointment" ||
+    href === "/contact-us/#appointment"
+  ) {
+    element.attribs.href = paths.appointment;
+    delete element.attribs.target;
+    delete element.attribs.rel;
+  }
+}
+
       const classes = element.attribs.class?.split(/\s+/) ?? [];
 
       if (home && classes.includes("et_pb_row_0")) {
@@ -70,10 +86,23 @@ export function renderReferenceContent(
             <p className="practice-specialty">Uro-oncology &amp; robotic surgery</p>
             {domToReact(element.children as DOMNode[], rendering)}
             <div className="practice-actions">
-              <Link href={paths.appointment} className="button"><Icon name="calendar" size={18} />Book an appointment</Link>
-              <Link href={paths.directory} className="practice-directory-link">Explore treatments <Icon name="arrow" size={17} /></Link>
-            </div>
-          </div>
+  <Link
+    href={paths.appointment}
+    className="button"
+  >
+    <Icon name="calendar" size={18} />
+    Book an appointment
+  </Link>
+
+  <Link
+    href={paths.directory}
+    className="practice-directory-link"
+  >
+    Explore treatments <Icon name="arrow" size={17} />
+  </Link>
+</div>
+</div>
+
           <ReferenceSlideshow slides={referenceSite.slides} />
         </div>;
       }

@@ -62,7 +62,14 @@ export function Navigation({ items, appointment }: { items: (Item | Group)[]; ap
       <summary><Icon name="menu" /><span>Menu</span></summary>
       <nav aria-label="Mobile navigation">
         <ul>{links("mobile-links")}</ul>
-        <Link className="button" href={appointment.href} onClick={() => mobile.current?.removeAttribute("open")}>{appointment.label}</Link>
+        
+      <Link
+  className="button"
+  href={appointment.href}
+  onClick={() => mobile.current?.removeAttribute("open")}
+>
+  {appointment.label}
+</Link>
       </nav>
     </details>
   </>;
