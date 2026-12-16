@@ -15,7 +15,7 @@ export const doctor = {
   opdDays: "Monday to Saturday",
   opdTime: "Contact the hospital to confirm timings",
 
-  image: "/images/dr-kishore-kumar-behera.webp",
+  image: "/images/doctor-profile-04.webp",
 
   maps: "https://www.google.com/maps/dir//Dr+Kishore+Kumar+Behera,+Kalinga+Inst+of+Industrial+Technology,+Campus+5,+KIMS+Hospital,+Street,+KIIT+Rd,+near+KIMS+HOSPITAL,+Chandaka+Industrial+Estate,+Patia,+Bhubaneswar,+Odisha+751024/@20.2784,85.9357,3890m/data=!3m1!1e3!4m8!4m7!1m0!1m5!1m1!1s0x3a1909003c27f9ef:0x3b1834d83453aebc!2m2!1d85.8139618!2d20.3527737?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
 

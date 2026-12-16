@@ -12,7 +12,7 @@ import { Icon } from "./icon";
 import type { ReferenceSlide } from "@/lib/reference-content";
 
 const portrait: ReferenceSlide = {
-  src: "/reference-media/kishor-kumar-behera-photo.webp",
+  src: "/reference-media/doctor-profile-04.webp",
   alt: "Dr. Kishore Kumar Behera in his white coat",
   dimensions: [834, 853],
 };
