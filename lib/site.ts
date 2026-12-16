@@ -39,11 +39,11 @@ export const business = {
   socials: [
     {
       name: "Instagram",
-      href: "https://www.instagram.com/dr.behera_urocancersurgeon/",
+      href: "https://www.instagram.com/drkishore_kumarbehera?utm_source=ig_web_button_share_sheet&dmpr=ZDNlZDc0MzIxNw==",
     },
     {
       name: "Facebook",
-      href: "https://www.facebook.com/dr.behera.urocancersurgeon/",
+      href: "",
     },
   ],
 };
