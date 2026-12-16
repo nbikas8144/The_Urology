@@ -277,6 +277,11 @@ export function Footer() {
         </Link>
 
       </div>
+      
+      <div className="developer-credit">
+      Designed &amp; Developed by{" "}
+      <strong>Vardhan Media Network</strong>
+      </div>
 
     </footer>
   );
