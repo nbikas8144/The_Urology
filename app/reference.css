@@ -1005,3 +1005,39 @@
     justify-content: center;
   }
 }
+
+/* Compact footer Google Maps location */
+
+.footer-location {
+  width: 100%;
+  max-width: 300px;
+  margin-top: 15px;
+}
+
+.footer-location iframe {
+  display: block;
+  width: 100%;
+  height: 140px;
+  border: 0;
+  border-radius: 10px;
+}
+
+.footer-location-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-location-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .footer-location {
+    max-width: 100%;
+  }
+}

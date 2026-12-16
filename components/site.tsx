@@ -241,6 +241,26 @@ export function Footer() {
           )}
 
           <Link href={paths.appointment}> Request an appointment</Link>
+          <div className="footer-location">
+  <iframe
+    src={business.mapEmbed}
+    title="KIMS Bhubaneswar Location"
+    loading="lazy"
+    referrerPolicy="no-referrer"
+    allowFullScreen
+  />
+
+  <a
+    href={business.maps}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="footer-location-link"
+  >
+    <Icon name="map" size={16} />
+    Get Directions
+  </a>
+</div>
+
         </div>
 
       </div>
