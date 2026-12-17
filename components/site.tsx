@@ -6,6 +6,7 @@ import { Navigation } from "./navigation";
 import { PracticeNotice } from "./reference-interactions";
 import { PhotoImage } from "./photo-image";
 import type { Article } from "@/lib/articles";
+import { ScrollHomeLink } from "./scroll-home-link";
 
 import {
   business,
@@ -195,7 +196,7 @@ export function Footer() {
 
           <ul>
             <li>
-              <Link href={paths.home}>Home</Link>
+              <ScrollHomeLink />
             </li>
 
             <li>
