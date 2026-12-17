@@ -68,7 +68,7 @@ for (const [path, canonical] of routes) {
   }
   for (const tag of elements(html, "link")) {
     const kind = attr(tag, "rel");
-    if (kind === "icon" || kind === "apple-touch-icon") assets.add(decode(attr(tag, "href")));
+    if (kind === "icon" || kind === "dr-kishore-favicon") assets.add(decode(attr(tag, "href")));
   }
 }
 

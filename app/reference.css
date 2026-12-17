@@ -1076,3 +1076,70 @@
     box-sizing: border-box;
   }
 }
+
+/* =========================================
+   FIX HOMEPAGE BLOG CARD WIDTH
+========================================= */
+
+.reference-home .et_pb_blog_grid_wrapper,
+.reference-home .et_pb_blog_grid,
+.reference-home .et_pb_blog_grid .et_pb_ajax_pagination_container,
+.reference-home .et_pb_blog_grid .et_pb_salvattore_content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  float: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Prevent nested grids from shrinking cards */
+
+.reference-home .et_pb_blog_grid .et_pb_ajax_pagination_container {
+  display: block !important;
+}
+
+.reference-home .et_pb_blog_grid .et_pb_salvattore_content {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 24px !important;
+}
+
+/* Remove imported column restrictions */
+
+.reference-home .et_pb_blog_grid .column {
+  display: contents !important;
+}
+
+.reference-home .et_pb_blog_grid article.et_pb_post {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep pagination below the cards */
+
+.reference-home .et_pb_blog_grid .pagination {
+  grid-column: 1 / -1;
+  width: 100% !important;
+  margin-top: 25px !important;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .reference-home .et_pb_blog_grid .et_pb_salvattore_content {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .reference-home .et_pb_blog_grid .et_pb_salvattore_content {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

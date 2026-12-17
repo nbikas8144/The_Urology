@@ -681,7 +681,7 @@ if (faviconAsset && dimensions[faviconAsset]) {
 	await sharp(icon)
 		.resize(180, 180, { fit: "contain", background: "#fff" })
 		.png()
-		.toFile("public/reference-media/apple-touch-icon.png");
+		.toFile("public/reference-media/dr-kishore-favicon.webp");
 }
 
 const escapedMissing = new Map(
@@ -716,7 +716,7 @@ await writeFile(
 			logo,
 			social,
 			favicon: dimensions[faviconAsset]
-				? photoPrefix + "favicon.png"
+				? photoPrefix + "dr-kishore-favicon.webp"
 				: undefined,
 			slides: responsiveSlides,
 			dimensions,

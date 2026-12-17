@@ -22,7 +22,7 @@ const body = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(seo.origin),
   applicationName: business.name,
-  icons: { icon: referenceSite.favicon || "/brand.svg", apple: referenceSite.favicon ? "/reference-media/apple-touch-icon.png" : "/apple-touch-icon.png" },
+  icons: { icon: referenceSite.favicon || "/brand.svg", apple: referenceSite.favicon ? "/reference-media/dr-kishore-favicon.webp" : "/dr-kishore-favicon.webp" },
   verification: { google: seo.verification },
   robots: { index: Boolean(seo.indexable), follow: true },
 };
