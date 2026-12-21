@@ -3,9 +3,38 @@
 import { useId, useState } from "react";
 import { Icon } from "@/components/icon";
 
-export type AnatomyKind = "prostate" | "bladder" | "kidney" | "upper" | "stone";
+export type AnatomyKind =
+  | "prostate"
+  | "bladder"
+  | "kidney"
+  | "upper"
+  | "stone"
+  | "testicular";
 
 const diagrams = {
+  testicular: {
+  title: "Testicular anatomy",
+  points: [
+    {
+      label: "Testis",
+      x: 48,
+      y: 65,
+      copy: "The testis produces sperm and testosterone. Testicular cancer usually develops within the testis.",
+    },
+    {
+      label: "Epididymis",
+      x: 65,
+      y: 49,
+      copy: "The epididymis is a coiled structure behind the testis that stores and transports sperm.",
+    },
+    {
+      label: "Spermatic cord",
+      x: 51,
+      y: 22,
+      copy: "The spermatic cord contains blood vessels, nerves and the vas deferens.",
+    },
+  ],
+},
   prostate: {
     title: "Prostate and nearby anatomy",
     points: [
@@ -64,7 +93,53 @@ function Artwork({ kind }: { kind: AnatomyKind }) {
       <circle cx="240" cy="177" r="118"/><circle cx="240" cy="177" r="144" strokeDasharray="4 7"/>
       <path d="M240 17v320M75 177h330"/>
     </g>
-    {kind === "prostate" || kind === "bladder" ? <g strokeLinecap="round" strokeLinejoin="round">
+    
+{kind === "testicular" ? (
+  <g strokeLinecap="round" strokeLinejoin="round">
+
+    {/* Spermatic cord */}
+    <path
+      d="M220 155C225 120 219 85 235 45
+         M251 155C260 112 246 83 258 45"
+      fill="none"
+      stroke="#76e7d9"
+      strokeWidth="6"
+    />
+
+    {/* Testis */}
+    <ellipse
+      cx="230"
+      cy="225"
+      rx="65"
+      ry="85"
+      fill={fill}
+      stroke="#76e7d9"
+      strokeWidth="3"
+    />
+
+    {/* Epididymis */}
+    <path
+      d="M260 147C310 145 320 186 307 228
+         C300 254 282 281 262 291"
+      fill="none"
+      stroke="#69dfca"
+      strokeWidth="16"
+    />
+
+    {/* Internal anatomy detail */}
+    <path
+      d="M193 186Q217 162 242 182
+         M190 213Q215 192 240 212
+         M190 240Q215 220 240 240"
+      fill="none"
+      stroke="#a0f5e9"
+      strokeWidth="2"
+      opacity=".35"
+    />
+
+  </g>
+) : kind === "prostate" || kind === "bladder" ? <g strokeLinecap="round" strokeLinejoin="round">
+
       <path d="M150 64c1 26 12 51 31 66m149-66c-1 26-12 51-31 66" fill="none" stroke="#69dacb" strokeWidth="9"/>
       <path d="M181 113c18-12 33-17 59-17s42 5 59 17c26 17 36 42 27 70-8 25-28 37-52 44-14 4-20 13-25 21h-18c-5-8-11-17-25-21-24-7-44-19-52-44-9-28 1-53 27-70Z" fill={fill} stroke="#76e7d9" strokeWidth="3"/>
       <path d="M172 158c33 15 103 15 136 0m-68 77v55" fill="none" stroke="#a0f5e9" strokeWidth="3" opacity=".72"/>
