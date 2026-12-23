@@ -22,7 +22,7 @@ export const doctor = {
   mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4232.674853941616!2d85.8139618!3d20.352773700000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a1909003c27f9ef%3A0x3b1834d83453aebc!2sDr%20Kishore%20Kumar%20Behera!5e1!3m2!1sen!2sin!4v1797401995113!5m2!1sen!2sin",
 
   description:
-    "Dr. Kishore Kumar Behera is an Assistant Professor of Urology and Consultant Urologist & Andrologist at KIMS Bhubaneswar.",
+    "Dr. Kishore Kumar Behera is an Associate Professor in Department of Urology KIMS , Bhubaneswar.",
 
   services: [
     "Urinary Stone Management",
